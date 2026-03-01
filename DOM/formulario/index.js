@@ -1,0 +1,23 @@
+/*
+
+function mostrarValores() {
+  let formulario = document.forms['formulario'];
+
+  let texto = '';
+
+  for (let elemento of formulario) {
+    texto += elemento.value + "<br/>";
+  }
+
+  document.getElementById("valores").innerHTML = texto;
+}*/
+
+
+function mostrarValores() {
+  let formulario = document.forms['formulario'];
+  let texto = '';
+  let nombre = formulario['nombre'];
+  let apellido = formulario['apellido'];
+  texto = nombre.value + '<br/>' + apellido.value;
+  document.getElementById('valores').innerHTML = texto;
+}

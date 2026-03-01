@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="index.css">
+  <title>Calculadora</title>
+</head>
+
+<body>
+
+  <div class="calculadora">
+
+    <div class="pantalla">
+      <input type="text" id="resultado" placeholder="0" readonly>
+    </div>
+
+    <div class="botones">
+
+      <!-- Fila 1 -->
+      <button data-accion="limpiar">C</button>
+      <button data-accion="borrar">DEL</button>
+      <button data-valor="%">%</button>
+      <button data-valor="/">/ </button>
+
+      <!-- Fila 2 -->
+      <button data-valor="7">7</button>
+      <button data-valor="8">8</button>
+      <button data-valor="9">9</button>
+      <button data-valor="*">*</button>
+
+      <!-- Fila 3 -->
+      <button data-valor="4">4</button>
+      <button data-valor="5">5</button>
+      <button data-valor="6">6</button>
+      <button data-valor="-">-</button>
+
+      <!-- Fila 4 -->
+      <button data-valor="1">1</button>
+      <button data-valor="2">2</button>
+      <button data-valor="3">3</button>
+      <button data-valor="+">+</button>
+
+      <!-- Fila 5 -->
+      <button data-valor="0">0</button>
+      <button data-valor=".">.</button>
+      <button data-accion="igual">=</button>
+
+    </div>
+
+  </div>
+
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="calculadora-animations.js"></script>
+  <script src="index.js"></script> <!-- tu archivo -->
+
+</body>
+
+</html>

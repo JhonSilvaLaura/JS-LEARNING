@@ -1,0 +1,283 @@
+/* ============================
+   IMPORT FONTS
+============================ */
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@300;400;500&family=Syne:wght@700;800&display=swap');
+
+/* ============================
+   RESET & ROOT
+============================ */
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --bg: #0a0a0f;
+  --border: rgba(255, 255, 255, 0.08);
+  --glow: #7c3aed;
+  --accent: #a78bfa;
+  --text: #f1f0ff;
+  --text-muted: rgba(241, 240, 255, 0.4);
+  --btn-bg: rgba(255, 255, 255, 0.05);
+  --btn-hover: rgba(255, 255, 255, 0.1);
+  --btn-active: rgba(124, 58, 237, 0.25);
+  --radius: 20px;
+  --radius-btn: 14px;
+}
+
+/* ============================
+   BODY
+============================ */
+body {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--bg);
+  font-family: 'DM Mono', monospace;
+  overflow: hidden;
+}
+
+/* Fondo ambient */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 60% 50% at 30% 20%, rgba(124, 58, 237, 0.12) 0%, transparent 60%),
+    radial-gradient(ellipse 50% 40% at 80% 80%, rgba(249, 115, 22, 0.07) 0%, transparent 60%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ============================
+   CALCULADORA WRAPPER
+============================ */
+.calculadora {
+  position: relative;
+  z-index: 1;
+  width: 340px;
+  background: rgba(14, 14, 22, 0.85);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 24px 20px 20px;
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.03),
+    0 32px 64px rgba(0, 0, 0, 0.6),
+    0 0 80px rgba(124, 58, 237, 0.08);
+
+  /* Estado inicial — GSAP lo anima */
+  opacity: 0;
+  transform: translateY(40px) scale(0.95);
+}
+
+/* Línea decorativa superior */
+.calculadora::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 20%;
+  right: 20%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--glow), transparent);
+  border-radius: 9999px;
+}
+
+/* ============================
+   PANTALLA
+============================ */
+.pantalla {
+  margin-bottom: 16px;
+  padding: 12px 0 4px;
+}
+
+/* Label CALC arriba */
+.pantalla::before {
+  content: 'CALC';
+  display: block;
+  font-family: 'Syne', sans-serif;
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 0.25em;
+  color: var(--text-muted);
+  margin-bottom: 8px;
+}
+
+/* Línea separadora */
+.pantalla::after {
+  content: '';
+  display: block;
+  height: 1px;
+  background: var(--border);
+  margin-top: 8px;
+}
+
+.pantalla input {
+  width: 100%;
+  background: transparent;
+  border: none;
+  outline: none;
+  text-align: right;
+  font-family: 'DM Mono', monospace;
+  font-size: clamp(2rem, 8vw, 2.8rem);
+  font-weight: 300;
+  color: var(--text);
+  letter-spacing: -0.02em;
+  caret-color: var(--accent);
+}
+
+.pantalla input::placeholder {
+  color: var(--text-muted);
+}
+
+/* ============================
+   GRID DE BOTONES
+============================ */
+.botones {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+}
+
+/* ============================
+   BOTÓN BASE
+============================ */
+button {
+  position: relative;
+  background: var(--btn-bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-btn);
+  color: var(--text);
+  font-family: 'DM Mono', monospace;
+  font-size: 1rem;
+  font-weight: 400;
+  height: 64px;
+  cursor: pointer;
+  transition:
+    background 0.15s ease,
+    border-color 0.15s ease,
+    box-shadow 0.15s ease;
+  overflow: hidden;
+  user-select: none;
+
+  /* Estado inicial — GSAP lo anima */
+  opacity: 0;
+  transform: translateY(20px);
+}
+
+/* Ripple glow al hover */
+button::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at center, rgba(167, 139, 250, 0.25) 0%, transparent 70%);
+  opacity: 0;
+  transform: scale(0.5);
+  transition: opacity 0.3s ease, transform 0.3s ease;
+  pointer-events: none;
+}
+
+button:hover {
+  background: var(--btn-hover);
+  border-color: rgba(255, 255, 255, 0.14);
+}
+
+button:hover::after {
+  opacity: 1;
+  transform: scale(1.2);
+}
+
+button:active {
+  background: var(--btn-active);
+  border-color: rgba(124, 58, 237, 0.4);
+}
+
+/* ============================
+   VARIANTES
+============================ */
+
+/* C */
+button:nth-child(1) {
+  color: #f87171;
+  border-color: rgba(248, 113, 113, 0.15);
+  background: rgba(248, 113, 113, 0.06);
+}
+
+button:nth-child(1):hover {
+  background: rgba(248, 113, 113, 0.14);
+  border-color: rgba(248, 113, 113, 0.3);
+  box-shadow: 0 0 16px rgba(248, 113, 113, 0.15);
+}
+
+/* DEL */
+button:nth-child(2) {
+  color: #fbbf24;
+  border-color: rgba(251, 191, 36, 0.1);
+}
+
+button:nth-child(2):hover {
+  background: rgba(251, 191, 36, 0.1);
+  border-color: rgba(251, 191, 36, 0.25);
+}
+
+/* % */
+button:nth-child(3) {
+  color: var(--text-muted);
+}
+
+/* Operadores: /, *, -, + */
+button:nth-child(4),
+button:nth-child(8),
+button:nth-child(12),
+button:nth-child(16) {
+  color: var(--accent);
+  font-size: 1.2rem;
+  border-color: rgba(124, 58, 237, 0.2);
+  background: rgba(124, 58, 237, 0.08);
+}
+
+button:nth-child(4):hover,
+button:nth-child(8):hover,
+button:nth-child(12):hover,
+button:nth-child(16):hover {
+  background: rgba(124, 58, 237, 0.18);
+  border-color: rgba(124, 58, 237, 0.4);
+  box-shadow: 0 0 16px rgba(124, 58, 237, 0.2);
+}
+
+/* Punto decimal */
+button:nth-child(19) {
+  color: var(--text-muted);
+  font-size: 1.4rem;
+}
+
+/* = (span 2 columnas) */
+button:last-child {
+  grid-column: span 2;
+  background: linear-gradient(135deg, #7c3aed 0%, #a855f7 100%);
+  border-color: transparent;
+  color: #fff;
+  font-family: 'Syne', sans-serif;
+  font-weight: 700;
+  font-size: 1.3rem;
+  letter-spacing: 0.05em;
+  box-shadow:
+    0 4px 20px rgba(124, 58, 237, 0.35),
+    inset 0 1px 0 rgba(255, 255, 255, 0.15);
+}
+
+button:last-child:hover {
+  background: linear-gradient(135deg, #6d28d9 0%, #9333ea 100%);
+  box-shadow:
+    0 6px 28px rgba(124, 58, 237, 0.5),
+    inset 0 1px 0 rgba(255, 255, 255, 0.2);
+}
+
+button:last-child::after {
+  background: radial-gradient(circle at center, rgba(255, 255, 255, 0.25) 0%, transparent 70%);
+}
